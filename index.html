@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>鶯歌一日遊｜景點導覽</title>
+  <meta name="description" content="新北市鶯歌區景點介紹：陶瓷老街、陶瓷博物館、三鶯藝術村、龍窯橋與步道。含建議行程、交通與在地小貼士。" />
+  <style>
+    :root{--bg:#f7f7f9;--card:#ffffff;--muted:#6b7280;--accent:#c0622b}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);margin:0;color:#111}
+    .container{max-width:1100px;margin:28px auto;padding:0 20px}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#ffd9c7,#ffd6a5);display:flex;align-items:center;justify-content:center;font-weight:700;color:#7a2b00}
+    h1{margin:0;font-size:1.6rem}
+    p.lead{color:var(--muted);margin:8px 0 20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(17,17,17,0.06);overflow:hidden}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff6ef;border:1px solid rgba(0,0,0,0.03);font-size:0.85rem;color:var(--accent);margin-bottom:8px}
+    h2{font-size:1.05rem;margin:8px 0}
+    .muted{color:var(--muted);font-size:0.95rem}
+    .actions{display:flex;gap:8px;margin-top:12px}
+    .btn{border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn-visit{background:var(--accent);color:#fff}
+    .btn-map{background:#fff;border:1px solid #eee;color:var(--accent)}
+    .itinerary{margin-top:22px}
+    .it-row{display:flex;gap:12px;align-items:flex-start}
+    .time{min-width:78px;background:#fff;border-radius:8px;padding:8px 10px;font-weight:700}
+    footer{margin:36px 0 80px;color:var(--muted);font-size:0.9rem}
+    @media (max-width:520px){.time{min-width:64px}}
+    /* small utility */
+    .map-embed{border-radius:10px;overflow:hidden;border:1px solid #eee}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">鶯歌</div>
+      <div>
+        <h1>鶯歌景點導覽 — 陶藝‧藝術‧慢旅行</h1>
+        <p class="lead">整理鶯歌陶瓷老街、鶯歌陶瓷博物館、三鶯藝術村、三鶯龍窯橋與石步道等推薦景點，並提供建議行程與在地小貼士。</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="spots">
+      <h2 id="spots" style="margin-top:18px">熱門景點</h2>
+      <div class="grid">
+        <!-- 鶯歌陶瓷老街 -->
+        <article class="card">
+          <span class="tag">經典必訪</span>
+          <img src="https://www.yingge.ntpc.gov.tw/userfiles/3100200/images/L-1.jpg" alt="鶯歌陶瓷老街" loading="lazy">
+          <h2>鶯歌陶瓷老街</h2>
+          <p class="muted">鶯歌老街融合古早街屋、陶瓷商店與工作室，是購買陶瓷與體驗陶藝DIY的首選。兩旁散落特色小吃與文創店家。</p>
+          <div class="actions">
+            <button class="btn btn-visit" onclick="openTab('老街')">更多</button>
+            <button class="btn btn-map" onclick="openMap('鶯歌陶瓷老街')">地圖</button>
+          </div>
+        </article>
+
+        <!-- 陶瓷博物館 -->
+        <article class="card">
+          <span class="tag">博物館</span>
+          <img src="https://www.ceramics.ntpc.gov.tw/files/file_pool/1/0J149520746448209378/IMG_7857.jpg" alt="新北市立鶯歌陶瓷博物館" loading="lazy">
+          <h2>新北市立鶯歌陶瓷博物館</h2>
+          <p class="muted">台灣首座以陶瓷為主題的博物館，展示傳統與現代陶藝發展，館內常有特展與互動體驗區，適合雨天參觀。</p>
+          <div class="actions">
+            <button class="btn btn-visit" onclick="openTab('陶博館')">更多</button>
+            <button class="btn btn-map" onclick="openMap('新北市立鶯歌陶瓷博物館')">地圖</button>
+          </div>
+        </article>
+
+        <!-- 三鶯藝術村 -->
+        <article class="card">
+          <span class="tag">藝術空間</span>
+          <img src="https://tinalife.tw/wp-content/uploads/__pic_pimg_tw_sweettina2016_1578466132-3031530356_jpg.jpg" alt="三鶯藝術村" loading="lazy">
+          <h2>三鶯藝術村 & 三鶯之心</h2>
+          <p class="muted">河畔的綠地與公共藝術裝置聚集地，適合散步、拍照與感受在地創意氛圍。自行車道可直達此處。</p>
+          <div class="actions">
+            <button class="btn btn-visit" onclick="openTab('藝術村')">更多</button>
+            <button class="btn btn-map" onclick="openMap('三鶯藝術村')">地圖</button>
+          </div>
+        </article>
+
+        <!-- 龍窯橋 -->
+        <article class="card">
+          <span class="tag">夜景推薦</span>
+          <img src="https://newtaipei.travel/content/images/attractions/50066/1024x768_attractions-image-fejalnsno0ao8xtmh148ga.jpg" alt="三鶯龍窯橋" loading="lazy">
+          <h2>三鶯龍窯橋</h2>
+          <p class="muted">以龍窯為意象設計的景觀橋，長約85公尺，夜間燈光與橋體造型是拍照與散步的好去處。</p>
+          <div class="actions">
+            <button class="btn btn-visit" onclick="openTab('龍窯橋')">更多</button>
+            <button class="btn btn-map" onclick="openMap('三鶯龍窯橋')">地圖</button>
+          </div>
+        </article>
+
+        <!-- 石步道 -->
+        <article class="card">
+          <span class="tag">健行步道</span>
+          <img src="https://www.yingge.ntpc.gov.tw/userfiles/9530329/images/2022%E9%B6%AF%E6%AD%8C%E5%8D%80%E7%99%BB%E5%B1%B1%E6%AD%A5%E9%81%93%E5%9C%96.jpg" alt="鶯歌石步道" loading="lazy">
+          <h2>鶯歌石步道</h2>
+          <p class="muted">喜歡輕健行的旅人可走訪石步道，沿途視野開闊，可遠眺城鎮與山景，人潮相對較少。</p>
+          <div class="actions">
+            <button class="btn btn-visit" onclick="openTab('石步道')">更多</button>
+            <button class="btn btn-map" onclick="openMap('鶯歌石步道')">地圖</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="itinerary">
+      <h2 style="margin-top:26px">建議行程（半日 / 一日）</h2>
+      <div class="card" style="margin-top:12px">
+        <div style="padding:12px">
+          <div class="it-row" style="margin-bottom:12px">
+            <div class="time">半日遊</div>
+            <div>
+              <div style="font-weight:700">09:30 — 抵達鶯歌站 → 鶯歌陶瓷老街</div>
+              <div class="muted">逛老街、體驗陶藝DIY、品嘗在地小吃（約2〜3小時）</div>
+            </div>
+          </div>
+          <div class="it-row" style="margin-bottom:12px">
+            <div class="time">12:30</div>
+            <div>
+              <div style="font-weight:700">前往新北市立鶯歌陶瓷博物館</div>
+              <div class="muted">參觀常設展或特展（適合雨天或想更深入了解陶瓷文化）。</div>
+            </div>
+          </div>
+          <div class="it-row" style="margin-bottom:12px">
+            <div class="time">15:00</div>
+            <div>
+              <div style="font-weight:700">若時間充裕 → 三鶯藝術村 / 龍窯橋散步</div>
+              <div class="muted">傍晚時分到河濱綠地或橋上欣賞夕陽與夜間燈光。</div>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px dashed #eee;margin:14px 0">
+
+          <div class="it-row">
+            <div class="time">一日遊</div>
+            <div>
+              <div style="font-weight:700">09:00 抵達 → 老街早午餐 → 陶藝體驗</div>
+              <div class="muted">中午至陶博館，下午散步三鶯藝術村與石步道，傍晚到龍窯橋看夜景，行程悠閒且充實。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:22px">
+      <h2>小貼士</h2>
+      <div class="grid" style="margin-top:10px">
+        <div class="card">
+          <h2>交通</h2>
+          <p class="muted">搭乘台鐵到「鶯歌站」最方便，出站步行即可抵達老街與博物館。公車與自行車也是在地常用方式。</p>
+        </div>
+        <div class="card">
+          <h2>DIY體驗</h2>
+          <p class="muted">許多陶藝工作室提供現場課程，假日人多建議提前預約。</p>
+        </div>
+        <div class="card">
+          <h2>時間建議</h2>
+          <p class="muted">半日遊建議挑上午或下午，完整一日遊可串聯博物館、藝術村與步道。</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:24px">
+      <h2>想要的功能</h2>
+      <div class="card">
+        <p class="muted">如果你想，我可以幫你：</p>
+        <ul class="muted">
+          <li>把這個單頁轉成可下載的 HTML 檔案（我可以把檔案放在畫布供你下載）。</li>
+          <li>加入互動地圖（Google Maps 或 OpenStreetMap）、行程產生器或列印友善的行程單。</li>
+          <li>替你優化為 React + Tailwind 的元件，或輸出成 Github Pages 可部署格式。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      製作：鶯歌導覽小幫手 · 內容為景點總覽建議，如需最新展覽或開放時間請以官方公告為準。
+    </footer>
+  </div>
+
+  <script>
+    function openMap(query){
+      const url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query + ' 鶯歌 新北市');
+      window.open(url, '_blank');
+    }
+    function openTab(key){
+      alert(key + '\n\n請依頁面內容或在地資訊做進一步查詢；如果要我把單一景點改成更完整介紹或加入地圖嵌入、列印視圖，我可以直接幫你更新檔案。');
+    }
+  </script>
+</body>
+</html>
